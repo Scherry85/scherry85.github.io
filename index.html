@@ -6,8 +6,8 @@
 <title data-en="Stefan Scheritz – Master Brewer, Quality Professional, AI Specialist">Stefan Scheritz – Meister, Qualitätsprofi, KI-Spezialist</title>
 <meta name="description" content="Vom Handwerk über das Labor zur KI: Meister, Qualitätsprofi, KI-Spezialist. Verfügbar ab Januar 2027 · Raum Halle / Leipzig / Dessau oder remote.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141410" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171714" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://scherry85.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
@@ -30,103 +30,143 @@ var t=g('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(p
 /*/SHARED-HEAD*/
 </script>
 <style>
-/*SHARED-CSS*/
+/*
+VOICE: ruhig, handwerklich, sorgfältig – das Arbeitsbuch eines Praktikers.
+IDEA: Werkbuch – Papier, Tusche, Randnotizen; Projekte als eingelegte Blätter.
+PICTURE: Porträt als Bleistiftzeichnung auf einem angehefteten Blatt, dazu die Linie Handwerk → Labor → KI.
+COLOUR and TYPE: Papierweiß und Tusche, Olivgrün als einziger Akzent; Serifen (System) für Überschriften, Systemschrift für Text.
+LAYOUT: Einstieg mit Porträt, dann sofort Projekte, danach Über mich, Können, Werdegang, Kontakt.
+*/
 :root{
-  --bg:#ffffff;--bg-soft:#f6f6f0;--surface:#ffffff;--text:#22221d;--muted:#55554a;
-  --accent:#5f5e14;--accent-strong:#4b4a0f;--on-accent:#ffffff;--tint:#eeeddf;--line:#d9d8c8;
-  --focus:#5f5e14;--shadow:0 1px 2px rgba(34,34,29,.06),0 8px 24px rgba(34,34,29,.08);
-  --radius:14px;--maxw:68rem;
+  --bg:#fbfaf6;--bg-soft:#f4f2ea;--surface:#fffefa;--text:#1c1c19;--muted:#4f4f46;
+  --accent:#5f5e14;--accent-strong:#4b4a0f;--ink:#1c1c19;--on-ink:#fbfaf6;--tint:#eceada;--line:#cfccbd;
+  --focus:#5f5e14;--paper:#fbfaf6;
+  --sketch:255px 12px 225px 12px/12px 225px 12px 255px;
+  --sketch2:12px 225px 12px 255px/255px 12px 225px 12px;
+  --radius:10px;--maxw:70rem;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,"Times New Roman",serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#141410;--bg-soft:#1b1b16;--surface:#202019;--text:#ecebe2;--muted:#bdbcad;
-  --accent:#b5b35a;--accent-strong:#c9c770;--on-accent:#141410;--tint:#2a2a1e;--line:#3a3a2e;
-  --focus:#c9c770;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}}
+  --bg:#171714;--bg-soft:#1d1d19;--surface:#21211c;--text:#ecebe4;--muted:#bdbcaf;
+  --accent:#b5b35a;--accent-strong:#c9c770;--ink:#ecebe4;--on-ink:#171714;--tint:#2a2a20;--line:#45453a;--focus:#c9c770;}}
 :root[data-theme=dark]{
-  --bg:#141410;--bg-soft:#1b1b16;--surface:#202019;--text:#ecebe2;--muted:#bdbcad;
-  --accent:#b5b35a;--accent-strong:#c9c770;--on-accent:#141410;--tint:#2a2a1e;--line:#3a3a2e;
-  --focus:#c9c770;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}
+  --bg:#171714;--bg-soft:#1d1d19;--surface:#21211c;--text:#ecebe4;--muted:#bdbcaf;
+  --accent:#b5b35a;--accent-strong:#c9c770;--ink:#ecebe4;--on-ink:#171714;--tint:#2a2a20;--line:#45453a;--focus:#c9c770;}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4.5rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:1.0625rem;line-height:1.65}
+body{margin:0;background:var(--bg) var(--noise);color:var(--text);font-family:var(--font);font-size:1.0625rem;line-height:1.65;overflow-x:clip}
 html[lang=de] body [lang=en],html[lang=en] body [lang=de]{display:none!important}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-h1,h2,h3{line-height:1.2;margin:0 0 .6em}
-h2{font-size:clamp(1.5rem,1.2rem + 1.4vw,2.1rem);letter-spacing:-.01em}
-h3{font-size:1.15rem}
+h1,h2,h3{line-height:1.12;margin:0 0 .6em;font-family:var(--serif);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);letter-spacing:-.01em;display:inline-block;padding-bottom:.35rem;
+  background:linear-gradient(var(--accent),var(--accent)) left bottom/100% 3px no-repeat;
+  -webkit-mask:none}
+h2.draw{background:none;position:relative}
+h2.draw::after{content:"";position:absolute;left:-.2rem;right:-.4rem;bottom:-.25rem;height:.6rem;background:var(--accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C60 3 120 10 180 5 S260 4 298 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C60 3 120 10 180 5 S260 4 298 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+h3{font-size:1.2rem}
 p{margin:0 0 1em}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem}
-.skip{position:absolute;left:1rem;top:-4rem;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;border-radius:8px;z-index:100;font-weight:600}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:var(--on-ink);padding:.6rem 1rem;border-radius:8px;z-index:100;font-weight:600}
 .skip:focus{top:1rem}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ph{display:inline-block;border:2px dashed #b45309;color:#7c2d12;background:#fff7ed;border-radius:6px;padding:.1rem .45rem;font-size:.85rem;font-weight:600}
+[data-theme=dark] .ph{background:#2a1a0a;color:#fdba74;border-color:#fdba74}
+
 /* Kopfzeile */
-.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.75rem}
-.brand{font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-.01em}
-.brand span{color:var(--accent)}
-.nav{display:none;gap:1.25rem;margin:0;padding:0;list-style:none}
-.nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
-.nav a:hover{color:var(--text)}
-@media (min-width:860px){.nav{display:flex}}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--text);text-decoration:none}
+.nav{display:none;gap:1.4rem;margin:0;padding:0;list-style:none}
+.nav a{color:var(--text);text-decoration:none;font-size:.95rem}
+.nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+@media (min-width:900px){.nav{display:flex}}
 .tools{display:flex;gap:.5rem}
-.tool{display:none;align-items:center;justify-content:center;gap:.35rem;min-width:2.75rem;height:2.75rem;padding:0 .7rem;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.tool{display:none;align-items:center;justify-content:center;gap:.35rem;min-width:2.75rem;height:2.75rem;padding:0 .7rem;border:1.5px solid var(--ink);background:var(--surface);color:var(--text);border-radius:var(--sketch);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
 .js .tool{display:inline-flex}
-.tool:hover{border-color:var(--accent)}
+.tool:hover{background:var(--tint)}
 .tool svg{width:1.15rem;height:1.15rem}
 .ico-sun{display:none}
 [data-theme=dark] .ico-sun{display:block}[data-theme=dark] .ico-moon{display:none}
-/* Fußzeile */
-.foot{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.95rem}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
-.foot a{color:var(--muted)}
-.foot a:hover{color:var(--text)}
+
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.65rem 1.25rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent);font-size:1rem}
-.btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
-.btn-ghost{color:var(--accent);background:transparent}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.65rem 1.3rem;border-radius:var(--sketch);font-weight:600;text-decoration:none;border:2px solid var(--ink);font-size:1rem;transition:transform .15s}
+.btn-primary{background:var(--ink);color:var(--on-ink);box-shadow:3px 3px 0 var(--accent)}
+.btn-primary:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--accent)}
+.btn-ghost{color:var(--text);background:var(--surface)}
 .btn-ghost:hover{background:var(--tint)}
 .btn svg{width:1.1rem;height:1.1rem}
-/*/SHARED-CSS*/
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn-primary:hover{transform:none}}
+
 section{padding:4rem 0}
-@media (min-width:860px){section{padding:6rem 0}}
-.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+@media (min-width:900px){section{padding:5.5rem 0}}
+.soft{background:var(--bg-soft) var(--noise);border-block:1px solid var(--line)}
 .lead{font-size:1.15rem;color:var(--muted)}
-.soft{background:var(--bg-soft)}
+
 /* Einstieg */
-.hero{padding-top:3rem}
-.hero .wrap{display:grid;gap:2.5rem;align-items:center}
-@media (min-width:860px){.hero .wrap{grid-template-columns:1.35fr 1fr;gap:4rem}.hero{padding:5.5rem 0 6rem}}
-.hero h1{font-size:clamp(2.2rem,1.6rem + 3vw,3.6rem);letter-spacing:-.02em;margin-bottom:.35em}
-.hero .sub{font-size:1.1rem;font-weight:600;color:var(--accent);margin-bottom:1.6rem}
-.hero .claim{font-size:clamp(1.25rem,1.1rem + .7vw,1.55rem);font-weight:700;line-height:1.35;margin-bottom:.8rem}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.75rem 0 1.25rem}
+.hero{padding:2.5rem 0 3.5rem;border:0}
+.hero .wrap{display:grid;gap:1.5rem 4rem;grid-template-areas:"head" "pic" "act"}
+@media (min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"head pic" "act pic";align-items:center}.hero{padding:4.5rem 0 4.5rem}}
+.hero-head{grid-area:head}.hero-act{grid-area:act}
+.role{font-size:1rem;color:var(--muted);margin:0 0 .8rem}
+.role b{color:var(--accent);font-weight:700}
+.hero h1{font-size:clamp(2.6rem,1.8rem + 4vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin-bottom:.45em}
+.claim{font-family:var(--serif);font-size:clamp(1.35rem,1.1rem + 1vw,1.9rem);line-height:1.3;margin:0;max-width:30ch;text-wrap:balance}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem;margin:0 0 1.2rem}
 .note{display:flex;gap:.55rem;align-items:flex-start;color:var(--muted);font-size:.95rem;margin:0}
 .note svg{flex:none;width:1.15rem;height:1.15rem;margin-top:.2rem;color:var(--accent)}
-.portrait{justify-self:center;width:min(100%,22rem);position:relative}
-.portrait::before{content:"";position:absolute;inset:8% -6% -6% 8%;background:var(--tint);border-radius:28px;z-index:-1}
-.portrait img{border-radius:24px;box-shadow:var(--shadow);aspect-ratio:1/1;object-fit:cover}
+.path{list-style:none;display:flex;align-items:flex-end;gap:.4rem;margin:2rem 0 0;padding:1.4rem 0 0;border-top:1px dashed var(--line);max-width:30rem}
+.path li{flex:1;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.05rem}
+.path li.arr{flex:0 0 2.2rem;color:var(--accent)}
+.path svg{display:block;margin:0 auto .3rem;width:3.4rem;height:3.4rem;color:var(--text)}
+.path li.arr svg{width:2.2rem;height:1.4rem;margin-bottom:1.6rem;color:var(--accent)}
+.sheet{grid-area:pic;justify-self:center;width:min(78%,24rem);position:relative;background:var(--paper);padding:.9rem .9rem 2.6rem;border:1.5px solid #1c1c19;border-radius:var(--sketch2);transform:rotate(1.2deg);box-shadow:6px 7px 0 var(--line)}
+.sheet img{aspect-ratio:1/1;object-fit:cover;width:100%;border-radius:4px;mix-blend-mode:multiply}
+.sheet::before{content:"";position:absolute;top:-.8rem;left:50%;width:6rem;height:1.6rem;transform:translateX(-50%) rotate(-3deg);background:rgba(190,186,160,.55);border:1px solid rgba(120,118,90,.25)}
+.sheet figcaption{position:absolute;left:0;right:0;bottom:.6rem;text-align:center;font-family:var(--serif);font-style:italic;color:#4f4f46;font-size:.95rem}
+@media (min-width:900px){.sheet{width:min(100%,24rem)}}
+@media (prefers-reduced-motion:reduce){.sheet{transform:none}}
+
 /* Über mich */
 .about{display:grid;gap:2.5rem}
-@media (min-width:860px){.about{grid-template-columns:1.4fr 1fr;gap:4rem}}
+@media (min-width:900px){.about{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4rem}}
+.chapters{margin:0;padding:0;list-style:none;counter-reset:ch}
+.chapters li{position:relative;padding:0 0 1.2rem 1.6rem;border-left:1.5px solid var(--ink);margin-left:.4rem}
+.chapters li:last-child{padding-bottom:0}
+.chapters li::before{content:"";position:absolute;left:-.48rem;top:.35rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--bg-soft);border:2px solid var(--accent)}
+.chapters h3{font-size:1.05rem;font-style:italic;color:var(--accent);margin:0 0 .25rem}
+.chapters p{margin:0}
 .proofs{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
-.proofs li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1rem 1.15rem}
-.proofs strong{display:block;color:var(--text)}
+.proofs li{background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--sketch);padding:1rem 1.15rem;box-shadow:3px 3px 0 var(--line)}
+.proofs strong{display:block;font-family:var(--serif);font-size:1.08rem}
+
 /* Was ich kann */
-.skills{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem}
-@media (min-width:640px){.skills{grid-template-columns:1fr 1fr}}
-@media (min-width:1000px){.skills{grid-template-columns:1fr 1fr 1fr}}
-.skills li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.25rem}
-.skills strong{display:block;color:var(--accent);margin-bottom:.3rem}
+.skills{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:0 2.5rem}
+@media (min-width:700px){.skills{grid-template-columns:1fr 1fr}}
+.skills li{padding:1rem 0;border-bottom:1px dashed var(--line)}
+.skills strong{display:block;font-family:var(--serif);font-size:1.1rem;margin-bottom:.2rem}
+.skills strong::before{content:"✓ ";color:var(--accent)}
+
 /* Projekte: Grundform = normale Liste */
+.proj-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem}
+.view{display:none;gap:0;border:1.5px solid var(--ink);border-radius:var(--sketch);overflow:hidden;background:var(--surface)}
+.js .view{display:inline-flex}
+.view button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:0 1rem;font-size:.95rem;font-weight:600;color:var(--text)}
+.view button+button{border-left:1.5px solid var(--ink)}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.view button:focus-visible{outline:3px solid var(--focus);outline-offset:-5px}
+.view svg{width:1.1rem;height:1.1rem}
 .cards{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.25rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.4rem 1.5rem;box-shadow:var(--shadow)}
-.card-num{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.9rem;margin-bottom:.8rem}
-.card h3{font-size:1.2rem;margin-bottom:.25rem}
+.card{background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--sketch);padding:1.4rem 1.4rem 1.5rem;box-shadow:5px 5px 0 var(--line)}
+.card-num{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.6rem;line-height:1;color:var(--accent);margin-bottom:.5rem}
+.card h3{font-size:1.25rem;margin-bottom:.25rem}
 .card-meta{color:var(--muted);font-size:.9rem;margin:0 0 .5rem}
 .card-short{margin:0;color:var(--text)}
 .card-short strong{color:var(--accent)}
@@ -134,15 +174,17 @@ section{padding:4rem 0}
 .card-body ul{margin:0;padding-left:1.15rem}
 .card-body li{margin-bottom:.55rem}
 .card-body figure{margin:1.25rem 0 0}
-.card-body figure img{border-radius:10px;border:1px solid var(--line)}
+.card-body figure img{border-radius:6px;border:1px solid var(--line)}
 .card-body figure a{display:block}
-.card-body figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
-.ph{display:inline-block;border:2px dashed #b45309;color:#7c2d12;background:#fff7ed;border-radius:6px;padding:.1rem .45rem;font-size:.85rem;font-weight:600}
-[data-theme=dark] .ph{background:#2a1a0a;color:#fdba74;border-color:#fdba74}
-.card-anim{max-width:540px;margin:0 0 1rem;border-radius:10px;overflow:hidden;background:#e5e3d4;aspect-ratio:3/2;border:1px solid var(--line)}
+.measure{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1.1rem;align-items:center;border:1.5px dashed var(--accent);border-radius:var(--radius);padding:1rem 1.15rem;margin:0 0 1.1rem;background:var(--tint)}
+.measure .big{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,1.6rem + 1.6vw,2.8rem);line-height:1;color:var(--accent);white-space:nowrap}
+.measure p{margin:0}
+.measure .what{font-weight:700}
+.measure small{display:block;color:var(--muted);font-size:.9rem;line-height:1.5}
+.card-anim{max-width:540px;margin:0 0 1rem;border-radius:8px;overflow:hidden;background:#e5e3d4;aspect-ratio:3/2;border:1px solid var(--line)}
 .card-anim video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.js .card .card-anim{max-width:none;margin:-1.4rem -1.4rem 1rem;border:0;border-bottom:1px solid var(--line);border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
-.js .card.is-open .card-anim{max-width:540px;margin:0 0 1rem;border:1px solid var(--line);border-radius:10px}
+.js .card .card-anim{max-width:none;margin:-1.4rem -1.4rem 1rem;border:0;border-bottom:1.5px solid var(--ink);border-radius:0}
+.js .card.is-open .card-anim{max-width:540px;margin:0 0 1rem;border:1px solid var(--line);border-radius:8px}
 .card-close,.wheel-ctrl{display:none}
 .card-toggle{all:unset;cursor:pointer;display:block;color:inherit}
 .card-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:6px}
@@ -151,29 +193,27 @@ section{padding:4rem 0}
 .js .wheel{position:relative;margin-top:2rem}
 .js #projekte{overflow-x:clip}
 .js .wheel:focus-visible{outline-offset:8px}
-.js .cards{display:block;position:relative;height:var(--h,17rem);margin:0;perspective:1400px;touch-action:pan-y;transition:none}
+.js .cards{display:block;position:relative;height:var(--h,17rem);margin:0;perspective:1400px;touch-action:pan-y}
 .js .card{position:absolute;top:0;left:50%;width:var(--cw,20rem);height:var(--ch,15.5rem);margin:0;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .4s ease;will-change:transform,opacity;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none}
 .js .card .card-body{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:normal}
-.js .card.is-front{border-color:var(--accent)}
-.js .card.is-open{width:min(100%,46rem);height:auto;overflow:visible;cursor:auto;-webkit-user-select:text;user-select:text;z-index:30!important;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.js .card.is-front{box-shadow:6px 6px 0 var(--accent)}
+.js .card.is-open{width:min(100%,46rem);height:auto;overflow:visible;cursor:auto;-webkit-user-select:text;user-select:text;z-index:30!important;box-shadow:8px 8px 0 var(--accent)}
 .js .card.is-open .card-body{position:static!important;width:auto;height:auto;margin:1.1rem 0 0;overflow:visible;clip:auto}
-.js .card.is-open .card-short{display:block}
 .js .card.is-open .card-toggle{cursor:default}
 .js .card.is-open .card-title{padding-right:3rem}
 .js .card.is-open .card-toggle::after{display:none}
 .js .card.is-open .card-close{display:inline-flex}
-.js .card-close{position:absolute;top:.8rem;right:.8rem;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
-.js .card-close:hover{border-color:var(--accent)}
+.js .card-close{position:absolute;top:.8rem;right:.8rem;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%;border:1.5px solid var(--ink);background:var(--surface);color:var(--text);cursor:pointer;z-index:2}
+.js .card-close:hover{background:var(--tint)}
 .js .card-close svg{width:1.1rem;height:1.1rem}
 .js .card-hint{display:block;margin-top:.7rem;font-size:.85rem;font-weight:600;color:var(--accent)}
 .card-hint{display:none}
 .js .card.is-open .card-hint{display:none}
-.js .wheel.has-open .card:not(.is-open){opacity:0!important;pointer-events:none}
+.js .wheel:not(.is-list).has-open .card:not(.is-open){opacity:0!important;pointer-events:none}
 .js .wheel-ctrl{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.5rem}
 .js .wheel.has-open .wheel-ctrl,.js .wheel.has-open .dots,.js .wheel.has-open .wheel-help{visibility:hidden}
-.arrow{display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.arrow{display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--ink);background:var(--surface);color:var(--text);cursor:pointer}
 .arrow:hover{background:var(--tint)}
-.arrow:disabled{opacity:.35;cursor:default;background:var(--surface)}
 .arrow svg{width:1.25rem;height:1.25rem}
 .count{min-width:6.5rem;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.95rem}
 .dots{display:flex;gap:.4rem;justify-content:center;margin-top:.75rem}
@@ -182,24 +222,67 @@ section{padding:4rem 0}
 .wheel-help{text-align:center;color:var(--muted);font-size:.85rem;margin:.6rem 0 0;display:none}
 .js .wheel-help{display:block}
 @media (prefers-reduced-motion:reduce){.js .card,.dots span{transition:none!important}}
+/* Projekte: Liste (Verzeichnis) */
+.js .wheel.is-list .cards{display:block;height:auto!important;perspective:none;border-top:1.5px solid var(--ink)}
+.js .wheel.is-list .card{position:relative!important;left:auto;top:auto;width:auto;height:auto;transform:none!important;opacity:1!important;z-index:auto!important;pointer-events:auto!important;
+  display:grid;grid-template-columns:3.2rem minmax(0,1fr);column-gap:1rem;align-items:baseline;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;box-shadow:none;background:transparent;padding:1.1rem 0;overflow:visible;transition:none;-webkit-user-select:text;user-select:text}
+.js .wheel.is-list .card>*{grid-column:2}
+.js .wheel.is-list .card-num{grid-column:1;grid-row:1 / span 2;align-self:start;font-size:2.4rem;margin:0}
+.js .wheel.is-list .card-anim{order:10}.js .wheel.is-list .card-body{order:11}.js .wheel.is-list .card-hint{order:12}
+.js .wheel.is-list .card .card-anim{display:none}
+.js .wheel.is-list .card.is-open .card-anim{display:block;max-width:540px;margin:.6rem 0 1rem;border:1px solid var(--line);border-radius:8px}
+.js .wheel.is-list .card-title{font-size:clamp(1.2rem,1.05rem + .6vw,1.5rem)}
+.js .wheel.is-list .card.is-open{box-shadow:none;width:auto}
+.js .wheel.is-list .card.is-open .card-body{margin-top:.6rem}
+.js .wheel.is-list .card-close{top:.9rem;right:0}
+.js .wheel.is-list .card-hint::before{content:"+ "}
+.js .wheel.is-list .wheel-ctrl,.js .wheel.is-list .dots,.js .wheel.is-list .wheel-help{display:none}
+@media (max-width:480px){.js .wheel.is-list .card{grid-template-columns:2.2rem minmax(0,1fr);column-gap:.7rem}.js .wheel.is-list .card-num{font-size:1.8rem}}
+
 /* Werdegang */
-.cv{list-style:none;margin:2rem 0 0;padding:0;position:relative}
-.cv::before{content:"";position:absolute;left:.45rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line)}
-.cv li{position:relative;padding:0 0 1.5rem 2rem}
-.cv li::before{content:"";position:absolute;left:0;top:.45rem;width:1rem;height:1rem;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-.soft .cv li::before{background:var(--bg-soft)}
-.cv time,.cv .when{display:block;font-weight:700;color:var(--accent);font-size:.95rem;font-variant-numeric:tabular-nums}
-.cv-note{margin-top:.5rem;color:var(--muted);font-style:italic}
+.cv{list-style:none;margin:2rem 0 0;padding:0;position:relative;display:grid;gap:0}
+.cv li{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:.2rem 1.25rem;padding:.85rem 0;border-bottom:1px dashed var(--line)}
+@media (max-width:520px){.cv li{grid-template-columns:1fr}}
+.cv .when{font-family:var(--serif);font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv-note{margin-top:1rem;color:var(--muted);font-style:italic}
 /* Kontakt */
 .contact{text-align:center}
-.contact .lead{max-width:36rem;margin:0 auto 2rem}
-.contact-list{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.contact .lead{max-width:36rem;margin:0 auto 2rem;font-family:var(--serif);font-size:clamp(1.25rem,1.1rem + .6vw,1.6rem);color:var(--text)}
+.contact-list{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
 .contact .note{justify-content:center;margin-top:1.75rem}
+/* Fußzeile */
+.foot{border-top:1.5px solid var(--ink);padding:2rem 0;color:var(--muted);font-size:.95rem}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+.foot a{color:var(--muted)}
+.foot a:hover{color:var(--text)}
+/* Lebenslauf-Menü: schließt bei Klick daneben und mit Esc */
+(function(){var m=document.querySelector('.cvmenu');if(!m)return;
+  document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
+})();
+
 /* Einblenden beim Scrollen */
 @media (prefers-reduced-motion:no-preference){
   .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .js .reveal.in{opacity:1;transform:none}
 }
+
+/* Lebenslauf-Download */
+.cvmenu{position:relative}
+.cvmenu summary{list-style:none;display:inline-flex}
+.cvmenu summary::-webkit-details-marker{display:none}
+.cvbtn{display:inline-flex!important;background:var(--ink)!important;color:var(--on-ink)!important}
+.cvbtn:hover{background:var(--accent-strong)!important}
+.cvpop{position:absolute;right:0;top:calc(100% + .5rem);width:min(19rem,calc(100vw - 2rem));background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--sketch2);box-shadow:5px 5px 0 var(--line);padding:.9rem 1rem;z-index:60}
+.cvpop p{margin:0 0 .4rem;font-family:var(--serif);font-weight:700}
+.cvpop ul{list-style:none;margin:0;padding:0}
+.cvlink{display:flex;gap:.6rem;align-items:center;min-height:2.75rem;color:var(--text);text-decoration:none;border-top:1px dashed var(--line)}
+.cvlink:hover span>span{text-decoration:underline;text-decoration-color:var(--accent)}
+.cvlink svg,.cv-dl svg{width:1.1rem;height:1.1rem;flex:none;color:var(--accent)}
+.cvlink small,.cv-dl small{color:var(--muted);font-size:.8rem}
+.cv-dl{list-style:none;display:flex;flex-wrap:wrap;gap:.75rem;margin:1.75rem 0 0;padding:0}
+@media (max-width:600px){.cvpop{position:fixed;left:1rem;right:1rem;top:4.25rem;width:auto}}
+@media (max-width:420px){.cvbtn>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.cvbtn{padding:0!important}}
 </style>
 </head>
 <body>
@@ -207,17 +290,18 @@ section{padding:4rem 0}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Stefan <span>Scheritz</span></a>
+    <a class="brand" href="#top">Stefan Scheritz</a>
     <nav data-label-de="Hauptnavigation" data-label-en="Main navigation" aria-label="Hauptnavigation">
       <ul class="nav">
+        <li><a href="#projekte"><span lang="de">Projekte</span><span lang="en">Projects</span></a></li>
         <li><a href="#ueber-mich"><span lang="de">Über mich</span><span lang="en">About me</span></a></li>
         <li><a href="#kann"><span lang="de">Was ich kann</span><span lang="en">Skills</span></a></li>
-        <li><a href="#projekte"><span lang="de">Projekte</span><span lang="en">Projects</span></a></li>
         <li><a href="#werdegang"><span lang="de">Werdegang</span><span lang="en">Career</span></a></li>
         <li><a href="#kontakt"><span lang="de">Kontakt</span><span lang="en">Contact</span></a></li>
       </ul>
     </nav>
     <div class="tools">
+      <details class="cvmenu"><summary class="tool cvbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span lang="de">Lebenslauf</span><span lang="en">CV</span></summary><div class="cvpop"><p><span lang="de">Lebenslauf herunterladen</span><span lang="en">Download CV (German)</span></p><ul><li><a class="cvlink" href="assets/lebenslauf/Lebenslauf_Stefan_Scheritz_1-Seite.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><span lang="de">1 Seite</span><span lang="en">1 page</span> <small>PDF</small></span></a></li><li><a class="cvlink" href="assets/lebenslauf/Lebenslauf_Stefan_Scheritz_2-Seiten.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><span lang="de">2 Seiten</span><span lang="en">2 pages</span> <small>PDF</small></span></a></li><li><a class="cvlink" href="assets/lebenslauf/Lebenslauf_Stefan_Scheritz_ATS.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><span lang="de">ATS-Fassung (für Bewerbungssysteme)</span><span lang="en">ATS version (for applicant tracking systems)</span> <small>PDF</small></span></a></li></ul></div></details>
       <button class="tool" type="button" id="langBtn" data-label-de="Switch to English" data-label-en="Auf Deutsch umschalten" aria-label="Switch to English"><span lang="de">EN</span><span lang="en">DE</span></button>
       <button class="tool" type="button" id="themeBtn" data-label-de="Farbmodus wechseln" data-label-en="Change colour mode" aria-label="Farbmodus wechseln" aria-pressed="false">
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -232,11 +316,16 @@ section{padding:4rem 0}
 <!-- 1 · Einstieg -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap">
-    <div>
+    <div class="hero-head">
+      <p class="role"><span lang="de"><b>Meister</b> · <b>Qualitätsprofi</b> · <b>KI-Spezialist</b></span><span lang="en"><b>Master Brewer</b> · <b>Quality Professional</b> · <b>AI Specialist</b></span></p>
       <h1 id="hero-title">Stefan Scheritz</h1>
-      <p class="sub"><span lang="de">Vom Handwerk über das Labor zur KI: Meister, Qualitätsprofi, KI-Spezialist</span><span lang="en">From craft to lab to AI: Master Brewer, Quality Professional, AI Specialist</span></p>
       <p class="claim"><span lang="de">Ob Sudhaus, Labor oder KI-Workflow: Ich sorge dafür, dass Prozesse verlässlich laufen.</span><span lang="en">Brewhouse, laboratory or AI workflow: I make processes run reliably.</span></p>
-      <p class="lead"><span lang="de">Als Meister im Handwerk, genau im Labor und neugierig auf KI verbinde ich Praxiserfahrung mit den digitalen Werkzeugen von heute.</span><span lang="en">A master craftsman with a lab-trained eye and a passion for AI, I combine hands-on experience with today's digital tools.</span></p>
+    </div>
+    <figure class="sheet">
+      <img src="assets/portrait-skizze.jpg" width="800" height="800" alt="Stefan Scheritz, Zeichnung nach Foto" data-alt-de="Stefan Scheritz, Zeichnung nach Foto" data-alt-en="Stefan Scheritz, drawing based on a photo" fetchpriority="high">
+      <figcaption aria-hidden="true">Stefan Scheritz</figcaption>
+    </figure>
+    <div class="hero-act">
       <div class="actions">
         <a class="btn btn-primary" href="#projekte"><span lang="de">Projekte ansehen</span><span lang="en">View projects</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -246,62 +335,27 @@ section{padding:4rem 0}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
         <span><span lang="de">Verfügbar ab Januar 2027 · Raum Halle / Leipzig / Dessau oder remote</span><span lang="en">Available from January 2027 · Halle / Leipzig / Dessau area (Germany) or remote</span></span>
       </p>
+      <ol class="path" data-label-de="Vom Handwerk über das Labor zur KI" data-label-en="From craft to lab to AI" aria-label="Vom Handwerk über das Labor zur KI">
+        <li><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 26c0-7 8-12 18-12s18 5 18 12"/><path d="M12 26h40l-3 26c-1 4-5 6-17 6s-16-2-17-6z"/><path d="M32 14V7M27 7h10"/><path d="M18 38c8 2 20 2 28 0M20 46c7 1.5 17 1.5 24 0" stroke-width="1.4"/><path d="M8 58h48"/></svg><span lang="de">Handwerk</span><span lang="en">Craft</span></li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11c9-2 20 1 32-1M28 4c3 2 5 4 7 6-2 2-5 4-8 6"/></svg></li>
+        <li><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 6h12M28 6v16L12 52c-1.5 3 .5 6 4 6h32c3.5 0 5.5-3 4-6L36 22V6"/><path d="M17 42c8-3 14 3 30 0" stroke-width="1.4"/><circle cx="30" cy="49" r="1.6"/><circle cx="37" cy="46" r="1.2"/><path d="M41 4c2 1 3 3 2 5M45 10c1.5 0 2.5 1 2.5 2.5" stroke-width="1.4"/></svg><span lang="de">Labor</span><span lang="en">Lab</span></li>
+        <li class="arr" aria-hidden="true"><svg viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11c9-2 20 1 32-1M28 4c3 2 5 4 7 6-2 2-5 4-8 6"/></svg></li>
+        <li><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="32" height="32" rx="3"/><rect x="23" y="23" width="18" height="18" rx="1.5" stroke-width="1.4"/><path d="M24 16V8M32 16V8M40 16V8M24 56v-8M32 56v-8M40 56v-8M16 24H8M16 32H8M16 40H8M56 24h-8M56 32h-8M56 40h-8"/><path d="M28 36l2.5-8h3L36 36M29.2 33h5.6" stroke-width="1.6"/></svg><span lang="de">KI</span><span lang="en">AI</span></li>
+      </ol>
     </div>
-    <div class="portrait">
-      <img src="assets/foto-stefan-scheritz.jpg" width="800" height="800" alt="Stefan Scheritz" data-alt-de="Stefan Scheritz" data-alt-en="Stefan Scheritz" fetchpriority="high">
-    </div>
-  </div>
-</section>
-
-<!-- 2 · Über mich -->
-<section class="soft reveal" id="ueber-mich" aria-labelledby="about-title">
-  <div class="wrap about">
-    <div>
-      <h2 id="about-title"><span lang="de">Über mich</span><span lang="en">About me</span></h2>
-      <p lang="de">Rund 20 Jahre Berufserfahrung, von der Bundeswehr über die Brauerei und das Labor bis zur KI. Zehn Jahre war ich Soldat, zuletzt Hauptfeldwebel, als Gruppen- und Zugführer, Ausbilder und Schießlehrer, dazu ein Auslandseinsatz mit Englisch als Arbeitssprache. Danach habe ich Brauer und Mälzer gelernt und mich an der Doemens Akademie zum Brau- und Malzmeister qualifiziert. Bei Spaten in München habe ich erst im Gär- und Lagerkeller gearbeitet, dann als Laborspezialist in der Qualitätssicherung. Bei VPL Coatings folgten QS und Entwicklung als Lacklaborant. Insgesamt rund vier Jahre Labor und QS nach IFS, ISO und HACCP: Analysen, Chargenfreigabe, Audits, Reklamationen. 2026 habe ich mich zum AI Application Specialist (IHK) weitergebildet. Heute baue ich KI-Lösungen mit demselben Anspruch wie im Labor: nachvollziehbar, geprüft und datenschutzbewusst.</p>
-      <p lang="en">Around 20 years of professional experience, from the German Armed Forces to brewing, the laboratory and AI. I served ten years as a soldier, last as a staff sergeant (Hauptfeldwebel), working as squad and platoon leader, instructor and shooting instructor, including a deployment abroad with English as the working language. I then trained as a brewer and maltster and qualified as a master brewer and master maltster at the Doemens Academy. At Spaten in Munich I first worked in fermentation and storage, then as a laboratory specialist in quality assurance, followed by QA and development as a coatings lab technician at VPL Coatings. In total around four years of lab and QA work under IFS, ISO and HACCP: analyses, batch release, audits, complaints. In 2026 I qualified as an AI Application Specialist (IHK). Today I build AI solutions to the same standard as in the lab: traceable, tested and privacy-conscious.</p>
-    </div>
-    <div>
-      <h3><span lang="de">Drei Belege</span><span lang="en">Three highlights</span></h3>
-      <ul class="proofs">
-        <li lang="de"><strong>Qualität im Blut:</strong> Chargenfreigabe, Audits, IFS / ISO / HACCP, messen statt raten</li>
-        <li lang="en"><strong>Quality is second nature:</strong> batch release, audits, IFS / ISO / HACCP, measuring instead of guessing</li>
-        <li lang="de"><strong>Ausbilder aus Überzeugung:</strong> zehn Jahre Ausbildung und Führung bei der Bundeswehr, AdA-Schein, Auszubildende in Brauerei und Labor eingearbeitet</li>
-        <li lang="en"><strong>A trainer at heart:</strong> ten years of training and leadership in the armed forces, certified trainer (AdA), onboarding apprentices in brewing and lab</li>
-        <li lang="de"><strong>International:</strong> Auslandseinsatz und Remote-Workshops mit Laborteams aus mehreren Ländern, jeweils auf Englisch</li>
-        <li lang="en"><strong>International:</strong> a deployment abroad and remote workshops with lab teams from several countries, both in English</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 3 · Was ich kann -->
-<section class="reveal" id="kann" aria-labelledby="skills-title">
-  <div class="wrap">
-    <h2 id="skills-title"><span lang="de">Was ich kann</span><span lang="en">Skills</span></h2>
-    <ul class="skills">
-      <li lang="de"><strong>Fachwissen</strong> Brauerei und Mälzerei (Doppelmeister, Diplom-Biersommelier), Labor- und Lackanalytik, Mikrobiologie, Sensorik, Qualitätssicherung nach IFS, ISO und HACCP, Audits, SAP, Arbeitssicherheit in Chemie- und Lebensmittelbetrieb</li>
-      <li lang="en"><strong>Domain expertise</strong> brewing and malting (double master, certified beer sommelier), lab and coatings analysis, microbiology, sensory analysis, quality assurance under IFS, ISO and HACCP, audits, SAP, occupational safety in chemical and food production</li>
-      <li lang="de"><strong>Ausbildung &amp; Führung</strong> AdA-Schein, zehn Jahre Gruppen- und Zugführer und Ausbilder, Einarbeitung von Auszubildenden</li>
-      <li lang="en"><strong>Training &amp; leadership</strong> certified trainer (AdA), ten years as squad/platoon leader and instructor, onboarding apprentices</li>
-      <li lang="de"><strong>Prompting &amp; KI-Bewertung</strong> Rollen- und Systemprompts, Prompt-Prüfung, Blindbewertung und A/B-Tests von KI-Ergebnissen</li>
-      <li lang="en"><strong>Prompting &amp; AI evaluation</strong> role and system prompts, prompt reviews, blind evaluation and A/B testing of AI output</li>
-      <li lang="de"><strong>Agenten &amp; Automatisierung</strong> Claude-Agenten und -Skills, n8n, Make, geplante Abläufe, Notion als Datenbasis</li>
-      <li lang="en"><strong>Agents &amp; automation</strong> Claude agents and skills, n8n, Make, scheduled workflows, Notion as data backbone</li>
-      <li lang="de"><strong>Lokale KI &amp; Datenschutz</strong> lokale Sprachmodelle (LM Studio), DSGVO- und AI-Act-Checks, Privacy by Design</li>
-      <li lang="en"><strong>Local AI &amp; privacy</strong> local language models (LM Studio), GDPR and EU AI Act checks, privacy by design</li>
-      <li lang="de"><strong>Technik</strong> Python (Flask), HTML/CSS/JavaScript, Git, ESP32, Raspberry Pi</li>
-      <li lang="en"><strong>Tech</strong> Python (Flask), HTML/CSS/JavaScript, Git, ESP32, Raspberry Pi</li>
-      <li lang="de"><strong>Sprachen &amp; mehr</strong> Deutsch (Muttersprache), Englisch B2/C1, Führerschein B, C, CE, Ersthelfer</li>
-      <li lang="en"><strong>Languages &amp; more</strong> German (native), English B2/C1, driving licence B, C, CE, first aider</li>
-    </ul>
   </div>
 </section>
 
 <!-- 4 · Projekte -->
 <section class="soft reveal" id="projekte" aria-labelledby="projects-title">
   <div class="wrap">
-    <h2 id="projects-title"><span lang="de">Projekte</span><span lang="en">Projects</span></h2>
+    <div class="proj-head">
+      <h2 class="draw" id="projects-title"><span lang="de">Projekte</span><span lang="en">Projects</span></h2>
+      <div class="view" role="group" data-label-de="Ansicht der Projekte" data-label-en="Project view" aria-label="Ansicht der Projekte">
+        <button type="button" id="viewWheel" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="5" width="8" height="14" rx="1.5"/><path d="M5 7v10M19 7v10M2 9v6M22 9v6"/></svg><span lang="de">Kartei-Rad</span><span lang="en">Card wheel</span></button>
+        <button type="button" id="viewList" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span lang="de">Alle als Liste</span><span lang="en">All as list</span></button>
+      </div>
+    </div>
     <div class="wheel" id="wheel" data-label-de="Projekte, Kartei-Rad" data-label-en="Projects, card wheel">
       <ol class="cards" id="cards">
 
@@ -348,15 +402,19 @@ section{padding:4rem 0}
           <p class="card-meta"><span lang="de">Eigenprojekt, 11–12/2026</span><span lang="en">personal project, Nov–Dec 2026</span></p>
           <p class="card-short"><span lang="de"><strong>Zeigt:</strong> Python, systematische KI-Evaluierung, Datenschutz durch lokale Verarbeitung</span><span lang="en"><strong>Shows:</strong> Python, systematic AI evaluation, privacy through local processing</span></p>
           <div class="card-body">
+            <div class="measure">
+              <span class="big">≈ 38 %</span>
+              <p><span lang="de"><span class="what">weniger Zeit pro Durchlauf</span><small>nach Skalierung und Verfeinerung, Mittelwert über knapp 2.000 Läufe auf dem eigenen Rechner. Wie viel es im Einzelfall ist, hängt von Inhalt und Umfang ab und davon, ob alle Modelle zusammenlaufen.</small></span><span lang="en"><span class="what">less time per run</span><small>after scaling and refinement, averaged over almost 2,000 runs on my own machine. The exact gain depends on the content, its size and whether all models run together.</small></span></p>
+            </div>
             <ul lang="de">
               <li><strong>Problem:</strong> Cloud-KI kostet Geld und wirft Datenschutzfragen auf, und ein einzelnes Modell irrt sich auch mal.</li>
               <li><strong>Lösung:</strong> Vier lokale Sprachmodelle arbeiten nacheinander, ein fünfter Schritt fasst zusammen. Dazu kommen eine Prüfleiste, Pflichtlisten mit Code-Prüfung und automatische Nachtläufe, alles offline auf dem eigenen Rechner.</li>
-              <li><strong>Belegt durch Messung:</strong> Blindbewertung durch zwei Cloud-KIs, A/B-Tests mit vorher festgelegter Entscheidungsregel und Kontrollgruppen. Die Pflichtliste brachte +1,08 Sterne, eine Variante lieferte bessere Ergebnisse bei 35 % weniger Zeit. Rund 280 Git-Commits.</li>
+              <li><strong>Belegt durch Messung:</strong> Blindbewertung durch zwei Cloud-KIs, A/B-Tests mit vorher festgelegter Entscheidungsregel und Kontrollgruppen. Rund 280 Git-Commits.</li>
             </ul>
             <ul lang="en">
               <li><strong>Problem:</strong> Cloud AI costs money and raises privacy questions, and a single model can be wrong.</li>
               <li><strong>Solution:</strong> Four local language models work in sequence, a fifth step synthesises the result. Plus a check panel, mandatory checklists verified by code, and automated overnight runs, all offline on my own machine.</li>
-              <li><strong>Measured:</strong> blind evaluation by two cloud AIs, A/B tests with a decision rule set in advance and control groups. The checklist added +1.08 stars; one variant delivered better results in 35% less time. Around 280 Git commits.</li>
+              <li><strong>Measured:</strong> blind evaluation by two cloud AIs, A/B tests with a decision rule set in advance and control groups. Around 280 Git commits.</li>
             </ul>
           </div>
           <span class="card-hint" aria-hidden="true"><span lang="de">Antippen zum Lesen</span><span lang="en">Tap to read</span></span>
@@ -430,10 +488,59 @@ section{padding:4rem 0}
   </div>
 </section>
 
+<!-- 2 · Über mich -->
+<section class="reveal" id="ueber-mich" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div>
+      <h2 class="draw" id="about-title"><span lang="de">Über mich</span><span lang="en">About me</span></h2>
+      <ol class="chapters">
+        <li><h3><span lang="de">Bundeswehr</span><span lang="en">Armed forces</span></h3><p lang="de">Rund 20 Jahre Berufserfahrung, von der Bundeswehr über die Brauerei und das Labor bis zur KI. Zehn Jahre war ich Soldat, zuletzt Hauptfeldwebel, als Gruppen- und Zugführer, Ausbilder und Schießlehrer, dazu ein Auslandseinsatz mit Englisch als Arbeitssprache.</p><p lang="en">Around 20 years of professional experience, from the German Armed Forces to brewing, the laboratory and AI. I served ten years as a soldier, last as a staff sergeant (Hauptfeldwebel), working as squad and platoon leader, instructor and shooting instructor, including a deployment abroad with English as the working language.</p></li>
+        <li><h3><span lang="de">Brauerei &amp; Labor</span><span lang="en">Brewing &amp; lab</span></h3><p lang="de">Danach habe ich Brauer und Mälzer gelernt und mich an der Doemens Akademie zum Brau- und Malzmeister qualifiziert. Bei Spaten in München habe ich erst im Gär- und Lagerkeller gearbeitet, dann als Laborspezialist in der Qualitätssicherung. Bei VPL Coatings folgten QS und Entwicklung als Lacklaborant. Insgesamt rund vier Jahre Labor und QS nach IFS, ISO und HACCP: Analysen, Chargenfreigabe, Audits, Reklamationen.</p><p lang="en">I then trained as a brewer and maltster and qualified as a master brewer and master maltster at the Doemens Academy. At Spaten in Munich I first worked in fermentation and storage, then as a laboratory specialist in quality assurance, followed by QA and development as a coatings lab technician at VPL Coatings. In total around four years of lab and QA work under IFS, ISO and HACCP: analyses, batch release, audits, complaints.</p></li>
+        <li><h3><span lang="de">KI</span><span lang="en">AI</span></h3><p lang="de">2026 habe ich mich zum AI Application Specialist (IHK) weitergebildet. Heute baue ich KI-Lösungen mit demselben Anspruch wie im Labor: nachvollziehbar, geprüft und datenschutzbewusst.</p><p lang="en">In 2026 I qualified as an AI Application Specialist (IHK). Today I build AI solutions to the same standard as in the lab: traceable, tested and privacy-conscious.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h3><span lang="de">Drei Belege</span><span lang="en">Three highlights</span></h3>
+      <ul class="proofs">
+        <li lang="de"><strong>Qualität im Blut:</strong> Chargenfreigabe, Audits, IFS / ISO / HACCP, messen statt raten</li>
+        <li lang="en"><strong>Quality is second nature:</strong> batch release, audits, IFS / ISO / HACCP, measuring instead of guessing</li>
+        <li lang="de"><strong>Ausbilder aus Überzeugung:</strong> zehn Jahre Ausbildung und Führung bei der Bundeswehr, AdA-Schein, Auszubildende in Brauerei und Labor eingearbeitet</li>
+        <li lang="en"><strong>A trainer at heart:</strong> ten years of training and leadership in the armed forces, certified trainer (AdA), onboarding apprentices in brewing and lab</li>
+        <li lang="de"><strong>International:</strong> Auslandseinsatz und Remote-Workshops mit Laborteams aus mehreren Ländern, jeweils auf Englisch</li>
+        <li lang="en"><strong>International:</strong> a deployment abroad and remote workshops with lab teams from several countries, both in English</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Was ich kann -->
+<section class="soft reveal" id="kann" aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 class="draw" id="skills-title"><span lang="de">Was ich kann</span><span lang="en">Skills</span></h2>
+    <ul class="skills">
+      <li lang="de"><strong>Fachwissen</strong> Brauerei und Mälzerei (Doppelmeister, Diplom-Biersommelier), Labor- und Lackanalytik, Mikrobiologie, Sensorik, Qualitätssicherung nach IFS, ISO und HACCP, Audits, SAP, Arbeitssicherheit in Chemie- und Lebensmittelbetrieb</li>
+      <li lang="en"><strong>Domain expertise</strong> brewing and malting (double master, certified beer sommelier), lab and coatings analysis, microbiology, sensory analysis, quality assurance under IFS, ISO and HACCP, audits, SAP, occupational safety in chemical and food production</li>
+      <li lang="de"><strong>Ausbildung &amp; Führung</strong> AdA-Schein, zehn Jahre Gruppen- und Zugführer und Ausbilder, Einarbeitung von Auszubildenden</li>
+      <li lang="en"><strong>Training &amp; leadership</strong> certified trainer (AdA), ten years as squad/platoon leader and instructor, onboarding apprentices</li>
+      <li lang="de"><strong>Prompting &amp; KI-Bewertung</strong> Rollen- und Systemprompts, Prompt-Prüfung, Blindbewertung und A/B-Tests von KI-Ergebnissen</li>
+      <li lang="en"><strong>Prompting &amp; AI evaluation</strong> role and system prompts, prompt reviews, blind evaluation and A/B testing of AI output</li>
+      <li lang="de"><strong>Agenten &amp; Automatisierung</strong> Claude-Agenten und -Skills, n8n, Make, geplante Abläufe, Notion als Datenbasis</li>
+      <li lang="en"><strong>Agents &amp; automation</strong> Claude agents and skills, n8n, Make, scheduled workflows, Notion as data backbone</li>
+      <li lang="de"><strong>Lokale KI &amp; Datenschutz</strong> lokale Sprachmodelle (LM Studio), DSGVO- und AI-Act-Checks, Privacy by Design</li>
+      <li lang="en"><strong>Local AI &amp; privacy</strong> local language models (LM Studio), GDPR and EU AI Act checks, privacy by design</li>
+      <li lang="de"><strong>Technik</strong> Python (Flask), HTML/CSS/JavaScript, Git, ESP32, Raspberry Pi</li>
+      <li lang="en"><strong>Tech</strong> Python (Flask), HTML/CSS/JavaScript, Git, ESP32, Raspberry Pi</li>
+      <li lang="de"><strong>Sprachen &amp; mehr</strong> Deutsch (Muttersprache), Englisch B2/C1, Führerschein B, C, CE, Ersthelfer</li>
+      <li lang="en"><strong>Languages &amp; more</strong> German (native), English B2/C1, driving licence B, C, CE, first aider</li>
+    </ul>
+  </div>
+</section>
+
+
 <!-- 5 · Werdegang -->
 <section class="reveal" id="werdegang" aria-labelledby="cv-title">
   <div class="wrap">
-    <h2 id="cv-title"><span lang="de">Werdegang</span><span lang="en">Career</span></h2>
+    <h2 class="draw" id="cv-title"><span lang="de">Werdegang</span><span lang="en">Career</span></h2>
     <ol class="cv">
       <li><span class="when">08–12/2026</span><span lang="de">AI Application Specialist (IHK), Syntax-Institut</span><span lang="en">AI Application Specialist (IHK), Syntax Institute</span></li>
       <li><span class="when">06/2025 – 07/2026</span><span lang="de">Familienzeit &amp; berufliche Neuorientierung</span><span lang="en">Family time &amp; career reorientation</span></li>
@@ -444,6 +551,7 @@ section{padding:4rem 0}
       <li><span class="when">09/2016 – 06/2018</span><span lang="de">Ausbildung Brauer und Mälzer, Landsberger Brauerei und Malzfabrik</span><span lang="en">Apprenticeship brewer and maltster, Landsberger Brauerei und Malzfabrik</span></li>
       <li><span class="when">06/2005 – 08/2015</span><span lang="de">Bundeswehr – Gruppen- und Zugführer, Ausbilder &amp; Schießlehrer, zuletzt Hauptfeldwebel</span><span lang="en">German Armed Forces – squad and platoon leader, instructor &amp; shooting instructor, last rank staff sergeant (Hauptfeldwebel)</span></li>
     </ol>
+    <ul class="cv-dl"><li><a class="btn btn-ghost" href="assets/lebenslauf/Lebenslauf_Stefan_Scheritz_1-Seite.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><span lang="de">1 Seite</span><span lang="en">1 page</span> <small>PDF</small></span></a></li><li><a class="btn btn-ghost" href="assets/lebenslauf/Lebenslauf_Stefan_Scheritz_2-Seiten.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><span lang="de">2 Seiten</span><span lang="en">2 pages</span> <small>PDF</small></span></a></li><li><a class="btn btn-ghost" href="assets/lebenslauf/Lebenslauf_Stefan_Scheritz_ATS.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><span lang="de">ATS-Fassung (für Bewerbungssysteme)</span><span lang="en">ATS version (for applicant tracking systems)</span> <small>PDF</small></span></a></li></ul>
     <p class="cv-note"><span lang="de">Den vollständigen Lebenslauf sende ich Ihnen gern auf Anfrage.</span><span lang="en">I'm happy to send my full CV on request.</span></p>
   </div>
 </section>
@@ -451,7 +559,7 @@ section{padding:4rem 0}
 <!-- 6 · Kontakt -->
 <section class="soft reveal contact" id="kontakt" aria-labelledby="contact-title">
   <div class="wrap">
-    <h2 id="contact-title"><span lang="de">Kontakt</span><span lang="en">Contact</span></h2>
+    <h2 class="draw" id="contact-title"><span lang="de">Kontakt</span><span lang="en">Contact</span></h2>
     <p class="lead"><span lang="de">Sie suchen jemanden, der Praxiserfahrung und KI zusammenbringt? Schreiben Sie mir.</span><span lang="en">Looking for someone who brings hands-on experience and AI together? Get in touch.</span></p>
     <ul class="contact-list">
       <li><a class="btn btn-primary" href="mailto:St.Scheritz@web.de">
@@ -521,6 +629,7 @@ section{padding:4rem 0}
   var prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),count=document.getElementById('count'),dotsEl=document.getElementById('dots');
   var rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
   var STEP=30;// Grad zwischen zwei Karten
+  var listMode=false;
 
   wheel.setAttribute('role','region');
   wheel.setAttribute('aria-roledescription',window.__site.lang()==='en'?'carousel':'Karussell');
@@ -533,12 +642,11 @@ section{padding:4rem 0}
     b.type='button';b.className='card-toggle';b.setAttribute('aria-expanded','false');
     var body=c.querySelector('.card-body');body.id=c.id+'-text';b.setAttribute('aria-controls',body.id);
     while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b);
-    c.style.position='absolute';
     dotsEl.appendChild(document.createElement('span'));
-    b.addEventListener('click',function(e){if(swiped){e.preventDefault();return}if(open===i)return;if(i!==idx())go(near(i),true);openCard(i)});
-    b.addEventListener('focus',function(){if(open<0&&i!==idx())go(near(i))});
-    c.querySelector('.card-close').addEventListener('click',function(e){e.stopPropagation();closeCard(true)});
-    c.addEventListener('click',function(e){if(open<0&&!swiped&&!e.target.closest('.card-toggle'))b.click()});
+    b.addEventListener('click',function(e){if(listMode){listToggle(i);return}if(swiped){e.preventDefault();return}if(open===i)return;if(i!==idx())go(near(i),true);openCard(i)});
+    b.addEventListener('focus',function(){if(!listMode&&open<0&&i!==idx())go(near(i))});
+    c.querySelector('.card-close').addEventListener('click',function(e){e.stopPropagation();if(listMode){listToggle(i,false);return}closeCard(true)});
+    c.addEventListener('click',function(e){if(e.target.closest('.card-toggle,.card-close'))return;if(listMode){if(!c.classList.contains('is-open'))listToggle(i,true);return}if(open<0&&!swiped)b.click()});
   });
 
   function size(){
@@ -554,7 +662,7 @@ section{padding:4rem 0}
   function syncVideos(){
     cards.forEach(function(c,i){
       var v=c.querySelector('.card-anim video');if(!v)return;
-      var play=inView&&!rm.matches&&(open>=0?i===open:i===idx());
+      var play=inView&&!rm.matches&&(listMode?c.classList.contains('is-open'):(open>=0?i===open:i===idx()));
       if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}
       else if(!v.paused){v.pause()}
     });
@@ -565,6 +673,10 @@ section{padding:4rem 0}
   function radius(){return (dims.w/2)/Math.tan(STEP/2*Math.PI/180)*1.02}
 
   function layout(){
+    if(listMode){
+      cards.forEach(function(c){c.style.transform='';c.style.opacity='';c.style.zIndex='';c.style.pointerEvents='';c.style.transition='';c.classList.remove('is-front');c.removeAttribute('aria-current')});
+      list.style.height='';lastOff=[];syncVideos();return;
+    }
     var R=radius();
     cards.forEach(function(c,i){
       var off=((i-cur)%n+n)%n;if(off>n/2)off-=n;var a=Math.abs(off);
@@ -594,7 +706,7 @@ section{padding:4rem 0}
   // Sichtbarer Zähler kurz halten, vollständiger Text für Screenreader
   var visible=document.createElement('span');visible.setAttribute('aria-hidden','true');
   var srText=document.createElement('span');srText.className='sr-only';
-  function updateCount(){var full=count.textContent;count.textContent='';srText.textContent=full;visible.textContent=(idx()+1)+' / '+n;count.appendChild(visible);count.appendChild(srText)}
+  function updateCount(){if(listMode)return;var full=count.textContent;count.textContent='';srText.textContent=full;visible.textContent=(idx()+1)+' / '+n;count.appendChild(visible);count.appendChild(srText)}
   var _layout=layout;layout=function(){_layout();updateCount()};
 
   function go(i,silent){
@@ -618,12 +730,35 @@ section{padding:4rem 0}
     if(focusBack)t.focus({preventScroll:true});
   }
 
+  // Listenansicht: Karten klappen einzeln auf, mehrere dürfen offen sein
+  function listToggle(i,force){
+    var c=cards[i],on=force===undefined?!c.classList.contains('is-open'):force;
+    c.classList.toggle('is-open',on);
+    var t=c.querySelector('.card-toggle');t.setAttribute('aria-expanded',on?'true':'false');
+    if(!on&&c.contains(document.activeElement))t.focus({preventScroll:true});
+    syncVideos();
+  }
+  var vw=document.getElementById('viewWheel'),vl=document.getElementById('viewList');
+  function setMode(m,store){
+    if(open>=0)closeCard(false);
+    cards.forEach(function(c){c.classList.remove('is-open');c.querySelector('.card-toggle').setAttribute('aria-expanded','false')});
+    listMode=m==='list';
+    wheel.classList.toggle('is-list',listMode);
+    vw.setAttribute('aria-pressed',listMode?'false':'true');vl.setAttribute('aria-pressed',listMode?'true':'false');
+    if(listMode){wheel.removeAttribute('role');wheel.removeAttribute('aria-roledescription');wheel.removeAttribute('aria-label');wheel.removeAttribute('tabindex')}
+    else{wheel.setAttribute('role','region');wheel.setAttribute('aria-roledescription',window.__site.lang()==='en'?'carousel':'Karussell');wheel.setAttribute('aria-label',wheel.getAttribute('data-label-'+window.__site.lang()));wheel.tabIndex=0;dims=size()}
+    layout();
+    if(store){try{localStorage.setItem('projView',m)}catch(e){}}
+  }
+  vw.addEventListener('click',function(){setMode('wheel',true)});
+  vl.addEventListener('click',function(){setMode('list',true)});
+
   prev.addEventListener('click',function(){go(cur-1)});
   next.addEventListener('click',function(){go(cur+1)});
 
   // Pfeiltasten nur bei Fokus im Rad
   wheel.addEventListener('keydown',function(e){
-    if(open>=0)return;
+    if(listMode||open>=0)return;
     var k=e.key,t=null;
     if(k==='ArrowRight')t=cur+1;else if(k==='ArrowLeft')t=cur-1;else if(k==='Home')t=near(0);else if(k==='End')t=near(n-1);
     if(t===null)return;
@@ -632,14 +767,14 @@ section{padding:4rem 0}
     go(t);
     if(inCard)cards[idx()].querySelector('.card-toggle').focus({preventScroll:true});
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open>=0){e.preventDefault();closeCard(true)}});
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(listMode){var c=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.card.is-open');if(c){e.preventDefault();listToggle(cards.indexOf(c),false)}return}if(open>=0){e.preventDefault();closeCard(true)}});
   // Klick außerhalb schließt
-  document.addEventListener('click',function(e){if(open>=0&&!cards[open].contains(e.target))closeCard(false)});
+  document.addEventListener('click',function(e){if(!listMode&&open>=0&&!cards[open].contains(e.target))closeCard(false)});
 
   // Mausrad: Über den Karten dreht das Mausrad das endlose Rad; neben den Karten scrollt die Seite.
   var acc=0,lockUntil=0;
   list.addEventListener('wheel',function(e){
-    if(open>=0||e.ctrlKey)return;
+    if(listMode||open>=0||e.ctrlKey)return;
     var dx=e.deltaX,dy=e.deltaY,dlt;
     dlt=Math.abs(dx)>Math.abs(dy)?dx:dy;
     if(e.deltaMode===1)dlt*=16;
@@ -653,21 +788,23 @@ section{padding:4rem 0}
 
   // Waagerechtes Wischen (senkrecht scrollt die Seite: touch-action: pan-y)
   var sx=null,sy=0,swiped=false;
-  list.addEventListener('pointerdown',function(e){if(open>=0||e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY});
+  list.addEventListener('pointerdown',function(e){if(listMode||open>=0||e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY});
   list.addEventListener('pointerup',function(e){
     if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
     if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=true;go(cur+(dx<0?1:-1));setTimeout(function(){swiped=false},80)}
   });
   list.addEventListener('pointercancel',function(){sx=null});
 
-  window.addEventListener('resize',function(){dims=size();layout()});
+  window.addEventListener('resize',function(){if(listMode)return;dims=size();layout()});
   list.querySelectorAll('img').forEach(function(im){im.addEventListener('load',function(){if(open>=0)layout()})});
   document.addEventListener('langchange',function(){
-    var l=window.__site.lang();dims=size();
-    wheel.setAttribute('aria-roledescription',l==='en'?'carousel':'Karussell');
+    var l=window.__site.lang();if(listMode){layout();return}dims=size();
+    wheel.setAttribute('aria-roledescription',l==='en'?'carousel':'Karussell');wheel.setAttribute('aria-label',wheel.getAttribute('data-label-'+l));
     layout();
   });
   layout();
+  var sv=null;try{sv=localStorage.getItem('projView')}catch(e){}
+  if(sv==='list')setMode('list',false);
 })();
 </script>
 </body>
