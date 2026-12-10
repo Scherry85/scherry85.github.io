@@ -139,6 +139,10 @@ section{padding:4rem 0}
 .card-body figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .ph{display:inline-block;border:2px dashed #b45309;color:#7c2d12;background:#fff7ed;border-radius:6px;padding:.1rem .45rem;font-size:.85rem;font-weight:600}
 [data-theme=dark] .ph{background:#2a1a0a;color:#fdba74;border-color:#fdba74}
+.card-anim{max-width:540px;margin:0 0 1rem;border-radius:10px;overflow:hidden;background:#e5e3d4;aspect-ratio:3/2;border:1px solid var(--line)}
+.card-anim video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.js .card .card-anim{max-width:none;margin:-1.4rem -1.4rem 1rem;border:0;border-bottom:1px solid var(--line);border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}
+.js .card.is-open .card-anim{max-width:540px;margin:0 0 1rem;border:1px solid var(--line);border-radius:10px}
 .card-close,.wheel-ctrl{display:none}
 .card-toggle{all:unset;cursor:pointer;display:block;color:inherit}
 .card-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:6px}
@@ -302,6 +306,7 @@ section{padding:4rem 0}
       <ol class="cards" id="cards">
 
         <li class="card" id="projekt-1">
+          <div class="card-anim"><video muted loop playsinline preload="none" width="540" height="360" poster="assets/anim/projekt-1.jpg" role="img" aria-label="Animation: Ein Vater liest zwei Kindern auf dem Sofa aus einem Buch vor. Die Geschichte erscheint Wort für Wort in einer Sprechblase, dazu kommen Sprechblasen mit „Kikeriki!“, „Nein!“ und „Doch!“." data-label-de="Animation: Ein Vater liest zwei Kindern auf dem Sofa aus einem Buch vor. Die Geschichte erscheint Wort für Wort in einer Sprechblase, dazu kommen Sprechblasen mit „Kikeriki!“, „Nein!“ und „Doch!“." data-label-en="Animation: a father reads a book to two children on the sofa. The story appears word by word in a speech bubble, followed by bubbles saying “Cock-a-doodle-doo!”, “No!” and “Yes!”."><source src="assets/anim/projekt-1.mp4" type="video/mp4"></video></div>
           <span class="card-num" aria-hidden="true">1</span>
           <h3 class="card-title"><span lang="de">KI-Vorlese-App mit Live-Geräuschen</span><span lang="en">AI read-aloud app with live sound effects</span></h3>
           <p class="card-meta"><span lang="de">Abschlussprojekt, 11–12/2026</span><span lang="en">final project, Nov–Dec 2026</span></p>
@@ -337,6 +342,7 @@ section{padding:4rem 0}
         </li>
 
         <li class="card" id="projekt-2">
+          <div class="card-anim"><video muted loop playsinline preload="none" width="540" height="360" poster="assets/anim/projekt-2.jpg" role="img" aria-label="Animation: Vier KI-Roboter arbeiten nacheinander auf einem kleinen Laptop. Jeder wacht auf, prüft das Blatt des vorigen, ersetzt eine fehlerhafte Zeile und schläft wieder ein. Der Laptop arbeitet lokal und offline, kostet 0 €, ein DSGVO-Schild schützt ihn, und sensible Daten prallen an seiner Grenze ab." data-label-de="Animation: Vier KI-Roboter arbeiten nacheinander auf einem kleinen Laptop. Jeder wacht auf, prüft das Blatt des vorigen, ersetzt eine fehlerhafte Zeile und schläft wieder ein. Der Laptop arbeitet lokal und offline, kostet 0 €, ein DSGVO-Schild schützt ihn, und sensible Daten prallen an seiner Grenze ab." data-label-en="Animation: four AI robots take turns on a small laptop. Each one wakes up, checks the previous robot's sheet, replaces a faulty line and goes back to sleep. The laptop runs locally and offline, costs €0, a GDPR shield protects it, and sensitive data bounces back at its boundary."><source src="assets/anim/projekt-2.mp4" type="video/mp4"></video></div>
           <span class="card-num" aria-hidden="true">2</span>
           <h3 class="card-title"><span lang="de">Lokale Multi-KI mit Qualitätsmessung</span><span lang="en">Local multi-AI with quality measurement</span></h3>
           <p class="card-meta"><span lang="de">Eigenprojekt, 11–12/2026</span><span lang="en">personal project, Nov–Dec 2026</span></p>
@@ -358,6 +364,7 @@ section{padding:4rem 0}
         </li>
 
         <li class="card" id="projekt-3">
+          <div class="card-anim"><video muted loop playsinline preload="none" width="540" height="360" poster="assets/anim/projekt-3.jpg" role="img" aria-label="Animation: Ein Fließband mit fünf Robotern. n8n sammelt und sortiert, ChatGPT und Claude verstehen und bewerten per API, Make fasst zusammen, eine lokale KI prüft sensible Daten, Notion liefert. Aus Mails, Terminen und News wird ein kompaktes Diagramm im Cockpit." data-label-de="Animation: Ein Fließband mit fünf Robotern. n8n sammelt und sortiert, ChatGPT und Claude verstehen und bewerten per API, Make fasst zusammen, eine lokale KI prüft sensible Daten, Notion liefert. Aus Mails, Terminen und News wird ein kompaktes Diagramm im Cockpit." data-label-en="Animation: a conveyor belt with five robots. n8n collects and sorts, ChatGPT and Claude understand and rate via API, Make summarises, a local AI checks sensitive data, Notion delivers. Emails, appointments and news turn into a compact chart on the cockpit."><source src="assets/anim/projekt-3.mp4" type="video/mp4"></video></div>
           <span class="card-num" aria-hidden="true">3</span>
           <h3 class="card-title"><span lang="de">KI-Agenten für den eigenen Alltag</span><span lang="en">AI agents for everyday work</span></h3>
           <p class="card-short"><span lang="de"><strong>Zeigt:</strong> Agenten-Design, Automatisierung, Schnittstellen</span><span lang="en"><strong>Shows:</strong> agent design, automation, integrations</span></p>
@@ -378,6 +385,7 @@ section{padding:4rem 0}
         </li>
 
         <li class="card" id="projekt-4">
+          <div class="card-anim"><video muted loop playsinline preload="none" width="540" height="360" poster="assets/anim/projekt-4.jpg" role="img" aria-label="Animation „Vom Labor zur KI“: Aus der Probe wird ein Prompt, aus dem Messgerät werden Prüf-Skills für Prompt, DSGVO und AI Act, aus dem Protokoll wird eine Daten-Ampel. Ein Mann im Laborkittel stempelt „Freigabe“, dazu erscheint „Gleiche Sorgfalt“." data-label-de="Animation „Vom Labor zur KI“: Aus der Probe wird ein Prompt, aus dem Messgerät werden Prüf-Skills für Prompt, DSGVO und AI Act, aus dem Protokoll wird eine Daten-Ampel. Ein Mann im Laborkittel stempelt „Freigabe“, dazu erscheint „Gleiche Sorgfalt“." data-label-en="Animation “From lab to AI”: the sample becomes a prompt, the measuring device becomes checking skills for prompts, GDPR and the AI Act, the lab report becomes a data traffic light. A man in a lab coat stamps “Approved”, followed by “Same care”."><source src="assets/anim/projekt-4.mp4" type="video/mp4"></video></div>
           <span class="card-num" aria-hidden="true">4</span>
           <h3 class="card-title"><span lang="de">Werkzeuge für bessere Prompts und Rechtssicherheit</span><span lang="en">Tools for better prompts and legal compliance</span></h3>
           <p class="card-short"><span lang="de"><strong>Zeigt:</strong> Qualitätssicherung, übertragen auf KI</span><span lang="en"><strong>Shows:</strong> quality assurance applied to AI</span></p>
@@ -394,6 +402,7 @@ section{padding:4rem 0}
         </li>
 
         <li class="card" id="projekt-5">
+          <div class="card-anim"><video muted loop playsinline preload="none" width="540" height="360" poster="assets/anim/projekt-5.jpg" role="img" aria-label="Animation: Ein Mann steigt eine Treppe hinauf. Auf jeder Stufe schaltet sich ein Gerät ein: Sprachassistent, KI-Radio, ESP32-Display, Edge AI und TinyML. Oben steht ein Fragezeichen, dazu erscheint „Schritt für Schritt“." data-label-de="Animation: Ein Mann steigt eine Treppe hinauf. Auf jeder Stufe schaltet sich ein Gerät ein: Sprachassistent, KI-Radio, ESP32-Display, Edge AI und TinyML. Oben steht ein Fragezeichen, dazu erscheint „Schritt für Schritt“." data-label-en="Animation: a man climbs a staircase. On each step a device switches on: voice assistant, AI radio, ESP32 display, edge AI and TinyML. A question mark waits at the top, followed by “Step by step”."><source src="assets/anim/projekt-5.mp4" type="video/mp4"></video></div>
           <span class="card-num" aria-hidden="true">5</span>
           <h3 class="card-title"><span lang="de">Hardware &amp; Edge AI</span><span lang="en">Hardware &amp; edge AI</span></h3>
           <p class="card-short"><span lang="de"><strong>Zeigt:</strong> Python, Schnittstellen, Hardware-Verständnis, Ausdauer beim Tüfteln</span><span lang="en"><strong>Shows:</strong> Python, interfaces, hardware know-how, persistence in tinkering</span></p>
@@ -537,6 +546,18 @@ section{padding:4rem 0}
     list.style.setProperty('--ch',h+'px');
     return {w:w,h:h};
   }
+  // Animationen: nur die vordere bzw. aufgeklappte Karte spielt, nie bei „Bewegung reduzieren“
+  var inView=true;
+  function syncVideos(){
+    cards.forEach(function(c,i){
+      var v=c.querySelector('.card-anim video');if(!v)return;
+      var play=inView&&!rm.matches&&(open>=0?i===open:i===cur);
+      if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      else if(!v.paused){v.pause()}
+    });
+  }
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){inView=en[0].isIntersecting;syncVideos()},{threshold:.15}).observe(wheel)}
+  if(rm.addEventListener){rm.addEventListener('change',syncVideos)}else if(rm.addListener){rm.addListener(syncVideos)}
   var dims=size();
   function radius(){return (dims.w/2)/Math.tan(STEP/2*Math.PI/180)*1.02}
 
@@ -556,6 +577,7 @@ section{padding:4rem 0}
       c.style.pointerEvents=a>2?'none':'auto';
       c.setAttribute('aria-current',off===0?'true':'false');
     });
+    syncVideos();
     var ow=open>=0?cards[open]:null;
     list.style.height=(ow?ow.offsetHeight:dims.h)+'px';
     prev.disabled=cur===0;next.disabled=cur===n-1;
