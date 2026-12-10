@@ -425,7 +425,7 @@ section{padding:4rem 0}
         <button class="arrow" type="button" id="nextBtn" data-label-de="Nächste Karte" data-label-en="Next card" aria-label="Nächste Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
       <div class="dots" id="dots" aria-hidden="true"></div>
-      <p class="wheel-help" aria-hidden="true"><span lang="de">Wischen, Pfeile oder Mausrad zum Drehen · Karte antippen zum Lesen</span><span lang="en">Swipe, arrows or mouse wheel to turn · tap a card to read</span></p>
+      <p class="wheel-help" aria-hidden="true"><span lang="de">Wischen, Pfeile oder Umschalt + Mausrad zum Drehen · Karte antippen zum Lesen</span><span lang="en">Swipe, arrows or Shift + mouse wheel to turn · tap a card to read</span></p>
     </div>
   </div>
 </section>
@@ -515,6 +515,9 @@ section{padding:4rem 0}
   var wheel=document.getElementById('wheel'),list=document.getElementById('cards');
   if(!wheel||!list)return;
   var cards=[].slice.call(list.children),n=cards.length,cur=0,open=-1;
+  function idx(){return ((cur%n)+n)%n}
+  function near(i){var d=((i-cur)%n+n)%n;if(d>n/2)d-=n;return cur+d}// Karte i auf kürzestem Weg
+  var lastOff=[];
   var prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),count=document.getElementById('count'),dotsEl=document.getElementById('dots');
   var rm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
   var STEP=30;// Grad zwischen zwei Karten
@@ -532,8 +535,8 @@ section{padding:4rem 0}
     while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b);
     c.style.position='absolute';
     dotsEl.appendChild(document.createElement('span'));
-    b.addEventListener('click',function(e){if(swiped){e.preventDefault();return}if(open===i)return;if(i!==cur)go(i,true);openCard(i)});
-    b.addEventListener('focus',function(){if(open<0&&i!==cur)go(i)});
+    b.addEventListener('click',function(e){if(swiped){e.preventDefault();return}if(open===i)return;if(i!==idx())go(near(i),true);openCard(i)});
+    b.addEventListener('focus',function(){if(open<0&&i!==idx())go(near(i))});
     c.querySelector('.card-close').addEventListener('click',function(e){e.stopPropagation();closeCard(true)});
     c.addEventListener('click',function(e){if(open<0&&!swiped&&!e.target.closest('.card-toggle'))b.click()});
   });
@@ -551,7 +554,7 @@ section{padding:4rem 0}
   function syncVideos(){
     cards.forEach(function(c,i){
       var v=c.querySelector('.card-anim video');if(!v)return;
-      var play=inView&&!rm.matches&&(open>=0?i===open:i===cur);
+      var play=inView&&!rm.matches&&(open>=0?i===open:i===idx());
       if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}
       else if(!v.paused){v.pause()}
     });
@@ -564,7 +567,10 @@ section{padding:4rem 0}
   function layout(){
     var R=radius();
     cards.forEach(function(c,i){
-      var off=i-cur,a=Math.abs(off);
+      var off=((i-cur)%n+n)%n;if(off>n/2)off-=n;var a=Math.abs(off);
+      // Endlos: springt eine Karte von hinten links nach hinten rechts, ohne sichtbare Drehung
+      var jump=lastOff[i]!==undefined&&Math.abs(off-lastOff[i])>1;lastOff[i]=off;
+      c.style.transition=jump?'none':'';
       c.classList.toggle('is-front',off===0);
       if(i===open){
         c.style.transform='translateX(-50%)';
@@ -580,19 +586,19 @@ section{padding:4rem 0}
     syncVideos();
     var ow=open>=0?cards[open]:null;
     list.style.height=(ow?ow.offsetHeight:dims.h)+'px';
-    prev.disabled=cur===0;next.disabled=cur===n-1;
-    [].forEach.call(dotsEl.children,function(s,i){s.classList.toggle('on',i===cur)});
-    var l=window.__site.lang(),t=cards[cur].querySelector('.card-title [lang="'+l+'"]');
-    count.textContent=(l==='en'?'Project ':'Projekt ')+(cur+1)+(l==='en'?' of ':' von ')+n+(t?': '+t.textContent:'');
+    prev.disabled=false;next.disabled=false;
+    [].forEach.call(dotsEl.children,function(s,i){s.classList.toggle('on',i===idx())});
+    var l=window.__site.lang(),t=cards[idx()].querySelector('.card-title [lang="'+l+'"]');
+    count.textContent=(l==='en'?'Project ':'Projekt ')+(idx()+1)+(l==='en'?' of ':' von ')+n+(t?': '+t.textContent:'');
   }
   // Sichtbarer Zähler kurz halten, vollständiger Text für Screenreader
   var visible=document.createElement('span');visible.setAttribute('aria-hidden','true');
   var srText=document.createElement('span');srText.className='sr-only';
-  function updateCount(){var full=count.textContent;count.textContent='';srText.textContent=full;visible.textContent=(cur+1)+' / '+n;count.appendChild(visible);count.appendChild(srText)}
+  function updateCount(){var full=count.textContent;count.textContent='';srText.textContent=full;visible.textContent=(idx()+1)+' / '+n;count.appendChild(visible);count.appendChild(srText)}
   var _layout=layout;layout=function(){_layout();updateCount()};
 
   function go(i,silent){
-    i=Math.max(0,Math.min(n-1,i));if(i===cur&&!silent){return}
+    if(i===cur&&!silent){return}
     cur=i;layout();
   }
   function openCard(i){
@@ -619,26 +625,27 @@ section{padding:4rem 0}
   wheel.addEventListener('keydown',function(e){
     if(open>=0)return;
     var k=e.key,t=null;
-    if(k==='ArrowRight')t=cur+1;else if(k==='ArrowLeft')t=cur-1;else if(k==='Home')t=0;else if(k==='End')t=n-1;
+    if(k==='ArrowRight')t=cur+1;else if(k==='ArrowLeft')t=cur-1;else if(k==='Home')t=near(0);else if(k==='End')t=near(n-1);
     if(t===null)return;
     e.preventDefault();
     var inCard=list.contains(document.activeElement);
     go(t);
-    if(inCard)cards[cur].querySelector('.card-toggle').focus({preventScroll:true});
+    if(inCard)cards[idx()].querySelector('.card-toggle').focus({preventScroll:true});
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open>=0){e.preventDefault();closeCard(true)}});
   // Klick außerhalb schließt
   document.addEventListener('click',function(e){if(open>=0&&!cards[open].contains(e.target))closeCard(false)});
 
-  // Mausrad nur über dem Rad; an Anfang/Ende scrollt die Seite weiter
+  // Mausrad: Das Rad ist endlos, darum scrollt senkrechtes Mausrad immer die Seite.
+  // Gedreht wird mit waagerechtem Wischen auf dem Trackpad oder Umschalt + Mausrad (nur über dem Rad).
   var acc=0,lockUntil=0;
   list.addEventListener('wheel',function(e){
     if(open>=0||e.ctrlKey)return;
-    var dx=e.deltaX,dy=e.deltaY,dlt=Math.abs(dx)>Math.abs(dy)?dx:dy;
+    var dx=e.deltaX,dy=e.deltaY,dlt;
+    if(Math.abs(dx)>Math.abs(dy))dlt=dx;else if(e.shiftKey)dlt=dy;else return;
     if(e.deltaMode===1)dlt*=16;
     if(!dlt)return;
     var dir=dlt>0?1:-1;
-    if((dir>0&&cur===n-1)||(dir<0&&cur===0)){acc=0;return}
     e.preventDefault();
     var now=Date.now();if(now<lockUntil)return;
     acc+=dlt;
