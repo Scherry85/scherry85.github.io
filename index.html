@@ -425,7 +425,7 @@ section{padding:4rem 0}
         <button class="arrow" type="button" id="nextBtn" data-label-de="Nächste Karte" data-label-en="Next card" aria-label="Nächste Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
       </div>
       <div class="dots" id="dots" aria-hidden="true"></div>
-      <p class="wheel-help" aria-hidden="true"><span lang="de">Wischen, Pfeile oder Umschalt + Mausrad zum Drehen · Karte antippen zum Lesen</span><span lang="en">Swipe, arrows or Shift + mouse wheel to turn · tap a card to read</span></p>
+      <p class="wheel-help" aria-hidden="true"><span lang="de">Wischen, Pfeile oder Mausrad über den Karten zum Drehen · Karte antippen zum Lesen</span><span lang="en">Swipe, arrows or mouse wheel over the cards to turn · tap a card to read</span></p>
     </div>
   </div>
 </section>
@@ -636,13 +636,12 @@ section{padding:4rem 0}
   // Klick außerhalb schließt
   document.addEventListener('click',function(e){if(open>=0&&!cards[open].contains(e.target))closeCard(false)});
 
-  // Mausrad: Das Rad ist endlos, darum scrollt senkrechtes Mausrad immer die Seite.
-  // Gedreht wird mit waagerechtem Wischen auf dem Trackpad oder Umschalt + Mausrad (nur über dem Rad).
+  // Mausrad: Über den Karten dreht das Mausrad das endlose Rad; neben den Karten scrollt die Seite.
   var acc=0,lockUntil=0;
   list.addEventListener('wheel',function(e){
     if(open>=0||e.ctrlKey)return;
     var dx=e.deltaX,dy=e.deltaY,dlt;
-    if(Math.abs(dx)>Math.abs(dy))dlt=dx;else if(e.shiftKey)dlt=dy;else return;
+    dlt=Math.abs(dx)>Math.abs(dy)?dx:dy;
     if(e.deltaMode===1)dlt*=16;
     if(!dlt)return;
     var dir=dlt>0?1:-1;
