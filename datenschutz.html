@@ -96,6 +96,7 @@ h1{font-size:clamp(2rem,1.5rem + 2vw,2.9rem);letter-spacing:-.02em}
 .back{display:inline-flex;align-items:center;gap:.4rem;margin-bottom:2rem;font-weight:600}
 .back svg{width:1.1rem;height:1.1rem}
 .content{max-width:44rem}
+.ph{border:2px dashed var(--accent);background:var(--tint);border-radius:var(--radius);padding:.9rem 1.1rem;margin:0 0 1.2em}.ph p{margin:0}
 </style>
 </head>
 <body>
@@ -121,8 +122,12 @@ h1{font-size:clamp(2rem,1.5rem + 2vw,2.9rem);letter-spacing:-.02em}
       <p>Stefan Scheritz, E-Mail: <a href="mailto:St.Scheritz@web.de">St.Scheritz@web.de</a></p>
       <h2>Hosting</h2>
       <p>Diese Seite wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub technische Daten wie die IP-Adresse, um die Seite auszuliefern und abzusichern. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO).</p>
-      <h2>Keine Cookies, kein Tracking</h2>
-      <p>Keine Cookies, keine Tracking- oder Analyse-Dienste, keine Formulare, keine externen Schriften oder Skripte.</p>
+      <h2>Keine Cookies</h2>
+      <p>Keine Cookies, keine Formulare, keine externen Schriften. Das einzige externe Skript ist der Besucherzähler (siehe nächster Abschnitt).</p>
+      <h2>Besucherzählung (GoatCounter)</h2>
+      <div class="ph" role="note">
+        <p><strong>Platzhalter:</strong> Hier kommt der Datenschutztext zum Besucherzähler GoatCounter hin, den ich noch liefere.</p>
+      </div>
       <h2>Lokale Speicherung</h2>
       <p>Die Sprachwahl, der Farbmodus (hell/dunkel) und die gewählte Projektansicht (Kartei-Rad oder Liste) werden nur lokal im Browser gespeichert (localStorage). Diese Angaben werden nicht an mich übertragen. Sie können sie jederzeit über die Browser-Einstellungen löschen.</p>
       <h2>Kontakt per E-Mail</h2>
@@ -138,8 +143,12 @@ h1{font-size:clamp(2rem,1.5rem + 2vw,2.9rem);letter-spacing:-.02em}
       <p>Stefan Scheritz, email: <a href="mailto:St.Scheritz@web.de">St.Scheritz@web.de</a></p>
       <h2>Hosting</h2>
       <p>This site is hosted on GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technical data such as your IP address to deliver and secure the site. The legal basis is my legitimate interest in providing the site securely and reliably (Art. 6(1)(f) GDPR).</p>
-      <h2>No cookies, no tracking</h2>
-      <p>No cookies, no tracking or analytics services, no forms, no external fonts or scripts.</p>
+      <h2>No cookies</h2>
+      <p>No cookies, no forms, no external fonts. The only external script is the visitor counter (see next section).</p>
+      <h2>Visitor count (GoatCounter)</h2>
+      <div class="ph" role="note">
+        <p><strong>Placeholder:</strong> The privacy text for the GoatCounter visitor counter will be added here.</p>
+      </div>
       <h2>Local storage</h2>
       <p>Your language choice, colour mode (light/dark) and chosen project view (card wheel or list) are stored only locally in your browser (localStorage). This data is not sent to me. You can delete it at any time in your browser settings.</p>
       <h2>Contact by email</h2>
@@ -182,5 +191,7 @@ h1{font-size:clamp(2rem,1.5rem + 2vw,2.9rem);letter-spacing:-.02em}
 })();
 /*/SHARED-JS*/
 </script>
+<!-- Besucherzähler: GoatCounter, cookiefrei. DEINCODE durch den GoatCounter-Code ersetzen. Seite funktioniert auch ohne dieses Skript. -->
+<script data-goatcounter="https://DEINCODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
