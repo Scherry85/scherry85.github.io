@@ -20,7 +20,8 @@
 </style>
 </head>
 <body>
-<img src="geburtstagsgruss-16-konfetti.gif" alt="Alles Gute zum 16. Geburtstag!"><div id="yt"></div>
+<img src="geburtstagsgruss-16-konfetti.gif" alt="Alles Gute zum 16. Geburtstag!">
+<div id="yt"></div>
 <button id="play">🎵 Tippen für Musik</button>
 <button id="mute" aria-label="Ton an/aus">🔊</button>
 <audio id="a" src="happy-birthday.wav" loop preload="none"></audio>
@@ -39,11 +40,11 @@
     setTimeout(()=>{ if(!ytPlaying) playFallback(); },2500);
   }
   window.onYouTubeIframeAPIReady=function(){
-    player=new YT.Player('yt',{videoId:VID,playerVars:{playsinline:1,controls:0,rel:0,loop:1,playlist:VID,modestbranding:1,origin:location.origin},
+    player=new YT.Player('yt',{videoId:VID,playerVars:{autoplay:1,playsinline:1,controls:0,rel:0,loop:1,playlist:VID,modestbranding:1,origin:location.origin},
       events:{
-        onReady:()=>{ready=true; if(started) player.playVideo();},
+        onReady:()=>{ready=true; try{player.playVideo();}catch(e){}},
         onStateChange:e=>{
-          if(e.data===YT.PlayerState.PLAYING){ytPlaying=true; a.pause(); fb=false;}
+          if(e.data===YT.PlayerState.PLAYING){ytPlaying=true; started=true; shown(); a.pause(); fb=false;}
           if(e.data===YT.PlayerState.ENDED){player.seekTo(0);player.playVideo();}
         },
         onError:()=>{ if(started) playFallback(); }
