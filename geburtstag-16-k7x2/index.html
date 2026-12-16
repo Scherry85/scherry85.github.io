@@ -28,31 +28,37 @@
 <script>
   const VID='nNx_Z-bXmGA';
   const p=document.getElementById('play'), m=document.getElementById('mute'), a=document.getElementById('a');
-  let player=null, ready=false, muted=false, started=false, ytPlaying=false, fb=false;
-  function shown(){p.classList.add('off');m.style.display='block';}
+  let player=null, ready=false, muted=false, started=false, soundOn=false, needUnmute=false, ytPlaying=false, fb=false;
+  function showMute(){p.classList.add('off');m.style.display='block';}
+  function askForSound(){p.textContent='🔊 Tippen für Ton';p.classList.remove('off');m.style.display='none';}
   function playFallback(){ if(fb||ytPlaying) return; fb=true; a.muted=muted; a.play().catch(()=>{fb=false;}); }
+  function unmuteYT(){ try{player.unMute();player.setVolume(100);player.playVideo();}catch(e){} }
+  // Erster Tipp, falls nichts von selbst lief
   function startAudio(){
-    if(started) return; started=true; shown();
-    // Wav-Element im Tipp-Moment "entsperren", damit der Notfall-Ton später erlaubt ist
+    if(started) return; started=true; soundOn=true; showMute();
     a.muted=true; a.play().then(()=>{a.pause();a.currentTime=0;a.muted=muted;}).catch(()=>{});
-    if(ready){ player.playVideo(); }
-    // Läuft nach 2,5 s kein YouTube-Ton -> Klavier-Version
+    if(ready) unmuteYT();
     setTimeout(()=>{ if(!ytPlaying) playFallback(); },2500);
   }
+  // Tipp, wenn das Lied schon stumm läuft -> Ton einschalten
+  function unmuteNow(){ needUnmute=false; soundOn=true; muted=false; unmuteYT(); m.textContent='🔊'; showMute(); }
+  function onTap(){ if(needUnmute) unmuteNow(); else if(!started) startAudio(); }
   window.onYouTubeIframeAPIReady=function(){
-    player=new YT.Player('yt',{videoId:VID,playerVars:{autoplay:1,playsinline:1,controls:0,rel:0,loop:1,playlist:VID,modestbranding:1,origin:location.origin},
+    player=new YT.Player('yt',{videoId:VID,playerVars:{autoplay:1,mute:1,playsinline:1,controls:0,rel:0,loop:1,playlist:VID,modestbranding:1,origin:location.origin},
       events:{
-        onReady:()=>{ready=true; try{player.playVideo();}catch(e){}},
+        onReady:()=>{ready=true; try{ if(soundOn){player.unMute();}else{player.mute();} player.playVideo(); }catch(e){}},
         onStateChange:e=>{
-          if(e.data===YT.PlayerState.PLAYING){ytPlaying=true; started=true; shown(); a.pause(); fb=false;}
+          if(e.data===YT.PlayerState.PLAYING){
+            ytPlaying=true; started=true; a.pause(); fb=false;
+            if(!soundOn && player.isMuted()){ needUnmute=true; askForSound(); } else { showMute(); }
+          }
           if(e.data===YT.PlayerState.ENDED){player.seekTo(0);player.playVideo();}
         },
         onError:()=>{ if(started) playFallback(); }
       }});
   };
   const sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
-  p.addEventListener('click',e=>{e.stopPropagation();startAudio();});
-  document.addEventListener('pointerdown',()=>{ if(!started) startAudio(); },{passive:true});
+  ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,onTap,{passive:true}));
   m.addEventListener('click',e=>{e.stopPropagation();muted=!muted;a.muted=muted;
     if(player&&ready){muted?player.mute():player.unMute();}
     m.textContent=muted?'🔇':'🔊';});
